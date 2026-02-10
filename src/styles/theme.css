@@ -1,0 +1,183 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #F5F7F9;
+  --foreground: #2D2E2E;
+  --card: #ffffff;
+  --card-foreground: #2D2E2E;
+  --popover: #ffffff;
+  --popover-foreground: #2D2E2E;
+  --primary: #006D77;
+  --primary-foreground: #ffffff;
+  --secondary: #F5F7F9;
+  --secondary-foreground: #2D2E2E;
+  --muted: #E8EAED;
+  --muted-foreground: #6B6C6E;
+  --accent: #006D77;
+  --accent-foreground: #ffffff;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(45, 46, 46, 0.1);
+  --input: transparent;
+  --input-background: #ffffff;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --ring: #006D77;
+  --chart-1: #006D77;
+  --chart-2: #83C5BE;
+  --chart-3: #EDF6F9;
+  --chart-4: #FFDDD2;
+  --chart-5: #E29578;
+  --radius: 0.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #2D2E2E;
+  --sidebar-primary: #006D77;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #F5F7F9;
+  --sidebar-accent-foreground: #2D2E2E;
+  --sidebar-border: rgba(45, 46, 46, 0.1);
+  --sidebar-ring: #006D77;
+}
+
+.dark {
+  --background: #1a1b1b;
+  --foreground: #F5F7F9;
+  --card: #2D2E2E;
+  --card-foreground: #F5F7F9;
+  --popover: #2D2E2E;
+  --popover-foreground: #F5F7F9;
+  --primary: #00989e;
+  --primary-foreground: #ffffff;
+  --secondary: #3a3b3b;
+  --secondary-foreground: #F5F7F9;
+  --muted: #3a3b3b;
+  --muted-foreground: #9ca3af;
+  --accent: #00989e;
+  --accent-foreground: #ffffff;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(245, 247, 249, 0.1);
+  --input: transparent;
+  --input-background: #3a3b3b;
+  --ring: #00989e;
+  --chart-1: #00989e;
+  --chart-2: #83C5BE;
+  --chart-3: #EDF6F9;
+  --chart-4: #FFDDD2;
+  --chart-5: #E29578;
+  --sidebar: #2D2E2E;
+  --sidebar-foreground: #F5F7F9;
+  --sidebar-primary: #00989e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #3a3b3b;
+  --sidebar-accent-foreground: #F5F7F9;
+  --sidebar-border: rgba(245, 247, 249, 0.1);
+  --sidebar-ring: #00989e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /**
+  * Default typography styles for HTML elements (h1-h4, p, label, button, input).
+  * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
+  */
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+}
